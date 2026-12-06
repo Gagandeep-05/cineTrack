@@ -1,16 +1,32 @@
-# React + Vite
+# CineTrack
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CineTrack is a full-stack movie and TV watchlist app. Browse titles, create an account, and manage a personal watchlist.
 
-Currently, two official plugins are available:
+## Architecture
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React and Vite for the web app.
+- Node.js and Express for authentication and movie routes.
+- MongoDB and Mongoose for persistence.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From the repository root:
 
-## Expanding the ESLint configuration
+```sh
+npm ci
+npm --prefix backend install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Create `backend/.env` using your own MongoDB URI and JWT secret. The Vite proxy expects the backend on port 5001.
+
+```dotenv
+PORT=5001
+NODE_ENV=development
+MONGO_URI=mongodb://127.0.0.1:27017/cinetrack
+JWT_SECRET=replace-with-a-long-random-secret
+CLIENT_URL=http://localhost:5173
+```
+
+Run `npm run dev:all` from the root. Open [the app](http://localhost:5173) or check [API health](http://localhost:5001/api/health).
+
+If the frontend is hosted separately, set `VITE_API_URL` to the API base URL ending in `/api` before building, and set `CLIENT_URL` on the backend to the frontend origin.
